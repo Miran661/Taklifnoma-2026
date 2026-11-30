@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'y Taklifnomasi</title>
+
+    <!-- TELEGRAMDA CHIROYLI KO'RINISHI UCHUN (ZITS / PREVIEW) -->
+    <meta property="og:title" content="Sizni aziz mehmonimiz bo'lishga taklif etamiz!" />
+    <meta property="og:description" content="20-dekabr, soat 18:00 da 'Oq Saroy' tantanalar majmuasida kutib qolamiz." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" />
+    <meta property="og:type" content="website" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+        .card {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 28px;
+            margin: 10px 0 20px;
+            color: #1a252f;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 16px;
+            color: #555;
+        }
+        .details {
+            margin: 25px 0;
+            padding: 15px;
+            background: #fcfaf2;
+            border-radius: 12px;
+            border-left: 4px solid #d4af37;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 28px;
+            background: #d4af37;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #b5952f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="subtitle">Hurmatli mehmonimiz</div>
+    <h1>Taklifnoma</h1>
+    <p>Sizni hayotimizdagi eng quvonchli kun — nikoh to‘yimiz munosabati bilan yoziladigan bayram dasturxonimizga taklif etamiz!</p>
+    
+    <div class="details">
+        <strong>📅 Sana:</strong> 20-Dekabr, 2026-yil<br>
+        <strong>⏰ Vaqt:</strong> Soat 18:00<br>
+        <strong>📍 Manzil:</strong> "Oq Saroy" tantanalar zali
+    </div>
+
+    <a href="https://maps.google.com" target="_blank" class="btn">Xaritada ko‘rish</a>
+</div>
+
+</body>
+</html>
