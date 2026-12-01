@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To'y Taklifnomasi — Akbar & Zuhra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #14090d;
+      --bg-card: #fffaf7;
+      --rose-dark: #6e162a;
+      --rose-main: #a8203e;
+      --rose-soft: #f4d5dc;
+      --gold: #d4a853;
+      --gold-light: #f3dcab;
+      --text-dark: #241217;
+      --text-muted: #6c4d55;
+      --door-wood: #4b101e;
+      --door-wood-light: #751b32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #2c1018 0%, var(--bg-deep) 70%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Atirgul barglari fon animatsiyasi */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #ff8fa8, #a8203e 75%);
+      border-radius: 70% 15% 70% 25%;
+      opacity: 0.72;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.78;
+      }
+      88% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translateY(108vh) rotate(520deg) translateX(45px);
+        opacity: 0;
+      }
+    }
+
+    /* Ichki taklifnoma sahifasi */
+    .invitation-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      padding: 36px 26px 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 168, 83, 0.35);
+      border: 6px solid #fff;
+      outline: 2px solid rgba(168, 32, 62, 0.22);
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.96) translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .invitation-wrapper.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .top-ornament {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-main);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .families-box {
+      background: linear-gradient(135deg, #fdf3f5, #fffaf2);
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-dark);
+    }
+
+    .families-box strong {
+      color: var(--rose-dark);
+    }
+
+    .greeting-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 8vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--rose-dark);
+      margin: 6px 0 18px;
+    }
+
+    .couple-names span.amp {
+      display: inline-block;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 8px;
+      font-size: 0.85em;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.7), transparent);
+    }
+
+    .details-card {
+      background: #ffffff;
+      border: 1px solid rgba(168, 32, 62, 0.14);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(110, 22, 42, 0.06);
+    }
+
+    .detail-item {
+      padding: 8px 0;
+    }
+
+    .detail-item + .detail-item {
+      border-top: 1px dashed rgba(168, 32, 62, 0.16);
+    }
+
+    .detail-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .detail-sub {
+      font-size: 14px;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    /* Karta / Ro'yona bloki */
+    .gift-card {
+      background: linear-gradient(145deg, #2b0d15, #4a1423);
+      color: #fff8eb;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(243, 220, 171, 0.45);
+      box-shadow: 0 12px 28px rgba(43, 13, 21, 0.25);
+    }
+
+    .gift-title {
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .gift-note {
+      font-size: 13.5px;
+      color: rgba(255, 248, 235, 0.85);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .card-number-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(243, 220, 171, 0.65);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: clamp(17px, 4.4vw, 22px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, var(--gold), #b98934);
+      color: #1f0d12;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copy-status {
+      font-size: 12.5px;
+      color: var(--gold-light);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Musiqa boshqaruvi */
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fdf3f5;
+      border: 1px solid rgba(168, 32, 62, 0.18);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+    }
+
+    .music-info {
+      text-align: left;
+    }
+
+    .music-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .music-track {
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-top: 2px;
+    }
+
+    .music-btn {
+      background: var(--rose-main);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ATIRGULLI ESHIK PARDASI */
+    .door-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      perspective: 1600px;
+      background: radial-gradient(circle at center, #2b0d15 0%, #0d0507 100%);
+      transition: opacity 0.9s ease 0.65s, visibility 0.9s ease 0.65s;
+    }
+
+    .door-gate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-panel {
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 168, 83, 0.14), transparent 60%),
+        linear-gradient(160deg, var(--door-wood-light), var(--door-wood) 60%, #2c0710);
+      position: relative;
+      display: flex;
+      align-items: center;
+      transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .door-panel.left {
+      transform-origin: left center;
+      justify-content: flex-end;
+      border-right: 2px solid rgba(212, 168, 83, 0.55);
+    }
+
+    .door-panel.right {
+      transform-origin: right center;
+      justify-content: flex-start;
+      border-left: 2px solid rgba(212, 168, 83, 0.55);
+    }
+
+    .door-gate.opened .door-panel.left {
+      transform: rotateY(-108deg);
+    }
+
+    .door-gate.opened .door-panel.right {
+      transform: rotateY(108deg);
+    }
+
+    /* Eshik bezak ramkasi va atirgullar */
+    .door-frame-border {
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(212, 168, 83, 0.45);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .rose-cluster {
+      position: absolute;
+      font-size: clamp(28px, 6vw, 48px);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .r-tl { top: 24px; left: 24px; }
+    .r-tr { top: 24px; right: 24px; transform: scaleX(-1); }
+    .r-bl { bottom: 24px; left: 24px; }
+    .r-br { bottom: 24px; right: 24px; transform: scaleX(-1); }
+    .r-ml { top: 50%; left: 22px; transform: translateY(-50%); font-size: clamp(22px, 4.5vw, 36px); }
+    .r-mr { top: 50%; right: 22px; transform: translateY(-50%) scaleX(-1); font-size: clamp(22px, 4.5vw, 36px); }
+
+    /* Markaziy tugma / yozuv */
+    .door-center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      background: linear-gradient(145deg, #fffaf2, #f6e4c1);
+      color: var(--rose-dark);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      padding: 24px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(168, 32, 62, 0.35);
+      cursor: pointer;
+      max-width: 90vw;
+      width: 340px;
+      transition: transform 0.25s ease, opacity 0.45s ease;
+    }
+
+    .door-center-badge:hover {
+      transform: translate(-50%, -50%) scale(1.03);
+    }
+
+    .door-gate.opened .door-center-badge {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+    }
+
+    .door-roses-top {
+      font-size: 28px;
+      margin-bottom: 6px;
+      letter-spacing: 4px;
+    }
+
+    .door-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--rose-dark);
+      margin-bottom: 8px;
+    }
+
+    .door-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      background: rgba(168, 32, 62, 0.08);
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Uchib yuruvchi atirgul barglari -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Atirgulli Eshik -->
+  <div class="door-gate" id="doorGate" role="button" tabindex="0" aria-label="To'y taklifnomasi eshigini ochish">
+    <div class="door-panel left" onclick="openInvitation()">
+      <div class="door-frame-border"></div>
+      <div class="rose-cluster r-tl">🌹🌷🌹</div>
+      <div class="rose-cluster r-bl">🌹🌸🌹</div>
+      <div class="rose-cluster r-ml">🌹</div>
+    </div>
+
+    <div class="door-panel right" onclick="openInvitation()">
+      <div class="door-frame-border"></div>
+      <div class="rose-cluster r-tr">🌹🌷🌹</div>
+      <div class="rose-cluster r-br">🌹🌸🌹</div>
+      <div class="rose-cluster r-mr">🌹</div>
+    </div>
+
+    <div class="door-center-badge" onclick="openInvitation()">
+      <div class="door-roses-top">🌹 💐 🌹</div>
+      <div class="door-title">To'y taklifnomasi</div>
+      <div class="door-hint">Eshikni bosing va kiring ✨</div>
+    </div>
+  </div>
+
+  <!-- Ichki To'y Taklifnomasi -->
+  <main class="invitation-wrapper" id="invitationCard">
+    <div class="top-ornament">🌹 Nikoh To'yiga Taklifnoma 🌹</div>
+
+    <div class="families-box">
+      Hurmat bilan chorlovchi oilalar:<br />
+      <strong>Yangiboyevlar</strong> va <strong>Yoshuzoqovlar</strong> oilasi
+    </div>
+
+    <p class="greeting-text">
+      Qadrli mehmonlar! Hayotimizdagi eng unutilmas va quvonchli kun — nikoh oqshomimizda siz azizlarni faxr va muhabbat bilan kutamiz.
+    </p>
+
+    <div class="couple-names">
+      Akbar <span class="amp">&amp;</span> Zuhra
+    </div>
+
+    <div class="divider">❦</div>
+
+    <section class="details-card">
+      <div class="detail-item">
+        <div class="detail-label">To'y sanasi</div>
+        <div class="detail-value">2027-yil 20-dekabr</div>
+        <div class="detail-sub">Qishki muhabbat va fayzli oqshom</div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-label">Manzil</div>
+        <div class="detail-value">Qorako'l tumani</div>
+        <div class="detail-sub"><strong>"Yakkasaroy"</strong> to'yxonasi</div>
+      </div>
+    </section>
+
+    <section class="gift-card">
+      <div class="gift-title">🎁 Ro'yona va tilaklar uchun karta</div>
+      <div class="gift-note">
+        Uzoqdan turib yoki oldindan samimiy tilak va ro'yona yo'llamoqchi bo'lgan azizlar uchun:
+      </div>
+      <div class="card-number-box" id="cardNumber">9860 1201 2747 9091</div>
+      <button class="copy-btn" type="button" onclick="copyCardNumber()">
+        Karta raqamini nusxalash
+      </button>
+      <div class="copy-status" id="copyStatus"></div>
+    </section>
+
+    <div class="music-bar">
+      <div class="music-info">
+        <div class="music-label">Fon musiqasi</div>
+        <div class="music-track" id="musicStatus">🎼 Qish sonatasi (Winter Sonata)</div>
+      </div>
+      <button class="music-btn" type="button" id="musicToggleBtn" onclick="toggleMusic()">
+        To'xtatish
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // Fon atirgul barglarini yaratish
+    (function createPetals() {
+      const layer = document.getElementById("petalsLayer");
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (7 + Math.random() * 7) + "s";
+        petal.style.animationDelay = (Math.random() * 8) + "s";
+        const size = 10 + Math.random() * 10;
+        petal.style.width = size + "px";
+        petal.style.height = (size * 1.25) + "px";
+        layer.appendChild(petal);
+      }
+    })();
+
+    // "Qish sonatasi" (Winter Sonata - My Memory) ohangini Web Audio API orqali ijro etish
+    class WinterSonataPlayer {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+
+        // Har bir nota: [chastota (Hz), davomiylik (sekund)]
+        // 0 = pauza
+        this.melody = [
+          // 1-jumla ("My memory" lirik ohangi)
+          [329.63, 0.45], [392.00, 0.45], [493.88, 0.75], [440.00, 0.45],
+          [392.00, 0.55], [329.63, 0.55], [293.66, 0.90], [0, 0.25],
+
+          // 2-jumla
+          [293.66, 0.45], [392.00, 0.45], [440.00, 0.75], [392.00, 0.45],
+          [329.63, 0.55], [293.66, 0.55], [246.94, 0.95], [0, 0.25],
+
+          // 3-jumla (ko'tarilish)
+          [329.63, 0.45], [392.00, 0.45], [493.88, 0.55], [587.33, 0.65],
+          [523.25, 0.55], [493.88, 0.55], [440.00, 0.90], [0, 0.25],
+
+          // 4-jumla (yakuniy yumshoq tushish)
+          [392.00, 0.45], [440.00, 0.45], [392.00, 0.55], [329.63, 0.55],
+          [293.66, 0.55], [329.63, 0.65], [293.66, 1.05], [0, 0.40]
+        ];
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, duration) {
+        if (!freq || !this.ctx || !this.isPlaying) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const overtoneGain = this.ctx.createGain();
+
+        // Pianino/lirik ohangga yaqin yumshoq to'lqin
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        overtoneGain.gain.setValueAtTime(0.001, now);
+        overtoneGain.gain.linearRampToValueAtTime(0.03, now + 0.03);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + duration * 0.8);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        gain.connect(this.ctx.destination);
+        overtoneGain.connect(this.ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.05);
+        overtone.stop(now + duration + 0.05);
+      }
+
+      start() {
+        this.initContext();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        updateMusicUI(true);
+
+        const scheduleNext = () => {
+          if (!this.isPlaying) return;
+          const [freq, dur] = this.melody[this.step % this.melody.length];
+          this.playTone(freq, dur);
+          this.step++;
+          this.timer = setTimeout(scheduleNext, dur * 1000);
+        };
+
+        scheduleNext();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.timer);
+        updateMusicUI(false);
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+      }
+    }
+
+    const sonataPlayer = new WinterSonataPlayer();
+    let isOpened = false;
+
+    function openInvitation() {
+      if (isOpened) return;
+      isOpened = true;
+
+      const gate = document.getElementById("doorGate");
+      const card = document.getElementById("invitationCard");
+
+      gate.classList.add("opened");
+      card.classList.add("visible");
+
+      // Eshik bosilganda "Qish sonatasi" musiqasini ishga tushirish
+      sonataPlayer.start();
+    }
+
+    function toggleMusic() {
+      sonataPlayer.toggle();
+    }
+
+    function updateMusicUI(playing) {
+      const btn = document.getElementById("musicToggleBtn");
+      const status = document.getElementById("musicStatus");
+      if (playing) {
+        btn.textContent = "To'xtatish";
+        status.textContent = "🎼 Qish sonatasi (ijro etilmoqda)";
+      } else {
+        btn.textContent = "Ijro etish";
+        status.textContent = "🎼 Qish sonatasi (to'xtatilgan)";
+      }
+    }
+
+    function copyCardNumber() {
+      const rawNumber = "9860120127479091";
+      const statusEl = document.getElementById("copyStatus");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rawNumber).then(() => {
+          statusEl.textContent = "✓ Karta raqami (9860120127479091) nusxalandi!";
+        }).catch(() => {
+          fallbackCopy(rawNumber, statusEl);
+        });
+      } else {
+        fallbackCopy(rawNumber, statusEl);
+      }
+    }
+
+    function fallbackCopy(text, statusEl) {
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        statusEl.textContent = "✓ Karta raqami (9860120127479091) nusxalandi!";
+      } catch (e) {
+        statusEl.textContent = "Karta raqami: 9860120127479091";
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.getElementById("doorGate").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+  </script>
+</body>
+</html>

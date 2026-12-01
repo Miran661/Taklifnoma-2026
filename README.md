@@ -1,1 +1,0 @@
-# Taklifnoma-2026
